@@ -4,5 +4,7 @@ Resource   ../../variables/api_variables.resource
 
 *** Keywords ***
 Create Grocery API Session
-    [Documentation]    Creates API session for Simple Grocery Store API.
-    Create Session    ${SESSION_ALIAS}    ${BASE_URL}
+    ${headers}=    Create Dictionary
+    ...    Accept=application/json
+    ...    Content-Type=application/json
+    Create Session    ${SESSION_ALIAS}    ${BASE_URL}    headers=${headers}
